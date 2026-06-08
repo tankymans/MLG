@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>$MLG COIN — QUICKSCOPE THE MARKET</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Bangers&family=Russo+One&family=VT323&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --dew:#7fff00;          /* mountain dew green */
+    --dew-dark:#2bbb00;
+    --dorito:#ff5e00;       /* dorito orange */
+    --dorito-red:#e8101a;   /* dorito nacho red */
+    --hot:#ff00d4;          /* hot pink */
+    --cyan:#00f0ff;         /* mlg cyan */
+    --yellow:#ffe600;
+    --ink:#050006;          /* near-black bg */
+    --ink2:#0d0014;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:#fff;
+    font-family:'Russo One',sans-serif;
+    overflow-x:hidden;
+    cursor:crosshair;
+    position:relative;
+  }
+
+  /* ---------- animated chaos background ---------- */
+  .bg-grid{
+    position:fixed;inset:0;z-index:-3;
+    background:
+      radial-gradient(circle at 50% 50%, rgba(127,255,0,.10), transparent 60%),
+      repeating-linear-gradient(0deg, transparent 0 38px, rgba(0,240,255,.08) 38px 40px),
+      repeating-linear-gradient(90deg, transparent 0 38px, rgba(255,0,212,.07) 38px 40px),
+      var(--ink);
+    background-size:auto, 40px 40px, 40px 40px, auto;
+    animation:gridmove 6s linear infinite;
+  }
+  @keyframes gridmove{to{background-position:0 0,0 40px,40px 0,0 0;}}
+
+  .bg-hue{
+    position:fixed;inset:0;z-index:-2;mix-blend-mode:overlay;pointer-events:none;
+    background:linear-gradient(120deg,var(--hot),var(--cyan),var(--dew),var(--dorito),var(--hot));
+    background-size:400% 400%;opacity:.25;animation:hue 8s ease infinite;
+  }
+  @keyframes hue{0%{background-position:0 50%}50%{background-position:100% 50%}100%{background-position:0 50%}}
+
+  /* flying junk food */
+  .floater{position:fixed;z-index:-1;font-size:46px;opacity:.85;will-change:transform;filter:drop-shadow(0 0 8px #000);pointer-events:none;}
+
+  /* ---------- shared mlg text ---------- */
+  .glitch{
+    font-family:'Bungee',sans-serif;
+    position:relative;display:inline-block;line-height:.95;
+    text-shadow:3px 0 var(--dorito-red), -3px 0 var(--cyan);
+    animation:shake 2.4s infinite;
+  }
+  @keyframes shake{
+    0%,94%,100%{transform:translate(0,0)}
+    95%{transform:translate(-3px,2px) skewX(-4deg)}
+    96%{transform:translate(3px,-2px) skewX(4deg)}
+    97%{transform:translate(-2px,1px)}
+    98%{transform:translate(2px,-1px)}
+  }
+
+  .rainbow{
+    background:linear-gradient(90deg,var(--hot),var(--yellow),var(--dew),var(--cyan),var(--hot));
+    background-size:300% 100%;
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:rainbowmove 3s linear infinite;
+  }
+  @keyframes rainbowmove{to{background-position:300% 0;}}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:14px 22px;
+    background:linear-gradient(180deg,rgba(5,0,6,.95),rgba(5,0,6,0));
+    backdrop-filter:blur(2px);
+  }
+  .brand{font-family:'Bungee';font-size:24px;letter-spacing:1px;}
+  .brand .x{color:var(--dorito);}
+  .topbtns{display:flex;gap:10px;align-items:center;}
+  .iconbtn{
+    font-family:'Russo One';font-size:13px;
+    background:#000;border:2px solid var(--dew);color:var(--dew);
+    padding:8px 12px;cursor:pointer;text-transform:uppercase;
+    box-shadow:0 0 10px var(--dew);transition:.15s;
+  }
+  .iconbtn:hover{background:var(--dew);color:#000;transform:scale(1.06) rotate(-1deg);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100vh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:120px 20px 60px;position:relative;
+  }
+
+  .badge{
+    font-family:'VT323';font-size:22px;color:var(--yellow);
+    border:2px dashed var(--yellow);padding:4px 14px;margin-bottom:18px;
+    transform:rotate(-2deg);text-shadow:0 0 8px var(--yellow);
+    animation:wobble 3s ease-in-out infinite;
+  }
+  @keyframes wobble{50%{transform:rotate(2deg) scale(1.03);}}
+
+  h1.title{
+    font-family:'Bungee';
+    font-size:clamp(56px,15vw,170px);
+    line-height:.82;letter-spacing:2px;margin-bottom:6px;
+  }
+  h1.title .l1{display:block;color:#fff;text-shadow:4px 0 var(--dorito-red),-4px 0 var(--cyan),0 0 30px var(--hot);}
+  h1.title .l2{display:block;}
+
+  .subtitle{
+    font-family:'Bangers';font-size:clamp(26px,5vw,54px);letter-spacing:2px;
+    margin:8px 0 34px;color:var(--dew);text-shadow:0 0 14px var(--dew),3px 3px 0 #000;
+    transform:rotate(-1.5deg);
+  }
+
+  /* glasses + spinning illuminati */
+  .illuminati{
+    width:0;height:0;border-left:34px solid transparent;border-right:34px solid transparent;
+    border-bottom:58px solid var(--cyan);margin:0 auto 6px;position:relative;
+    filter:drop-shadow(0 0 16px var(--cyan));animation:spin 4s linear infinite;
+  }
+  .illuminati::after{
+    content:'';position:absolute;top:24px;left:-12px;
+    border-left:12px solid transparent;border-right:12px solid transparent;border-bottom:20px solid var(--ink);
+  }
+  @keyframes spin{to{transform:rotate(360deg);}}
+
+  /* ---------- CA BOX ---------- */
+  .ca-wrap{
+    width:min(640px,94vw);margin:14px auto 0;
+    background:#000;border:3px solid var(--dorito);
+    box-shadow:0 0 0 3px #000,0 0 24px var(--dorito),6px 6px 0 var(--dorito-red);
+    padding:18px 18px 20px;position:relative;
+  }
+  .ca-wrap::before{
+    content:'★ CONTRACT ADDRESS ★';position:absolute;top:-15px;left:50%;transform:translateX(-50%);
+    background:var(--dorito);color:#000;font-family:'Bungee';font-size:13px;padding:3px 14px;white-space:nowrap;
+  }
+  .ca-label{font-family:'VT323';font-size:18px;color:var(--dew);margin-bottom:8px;text-align:left;}
+
+  /* locked / pre-launch state */
+  .ca-locked{
+    font-family:'Bungee';font-size:clamp(18px,4vw,26px);color:var(--yellow);
+    background:#0a0a0a;border:2px dashed var(--yellow);padding:16px 12px;text-align:center;
+    text-shadow:0 0 10px var(--yellow);letter-spacing:1px;
+    animation:pulse 1.6s infinite;
+  }
+  .ca-locked small{display:block;font-family:'VT323';font-size:18px;color:#888;letter-spacing:2px;margin-top:6px;text-shadow:none;}
+
+  /* set state */
+  .ca-display{display:none;}
+  .ca-display.on{display:block;}
+  .ca-value{
+    font-family:'VT323';font-size:clamp(15px,3.4vw,22px);
+    color:var(--cyan);word-break:break-all;text-align:left;
+    background:#0a0a0a;border:2px solid var(--cyan);padding:10px 12px;
+    box-shadow:0 0 12px var(--cyan) inset;
+  }
+  .ca-actions{display:flex;gap:8px;margin-top:10px;}
+  .copy-btn{
+    flex:1;font-family:'Bungee';font-size:15px;cursor:pointer;
+    background:var(--dorito);color:#000;border:none;padding:11px;
+    box-shadow:3px 3px 0 var(--dorito-red);transition:.12s;text-transform:uppercase;
+  }
+  .copy-btn:hover{transform:translate(-1px,-1px);}
+  .copy-btn.copied{background:var(--dew);box-shadow:3px 3px 0 var(--dew-dark);}
+
+  /* CTA buttons under CA */
+  .cta-row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:30px;}
+  .cta{
+    font-family:'Bungee';font-size:clamp(16px,2.6vw,22px);cursor:pointer;text-decoration:none;
+    padding:16px 30px;text-transform:uppercase;display:inline-block;transition:.15s;position:relative;
+  }
+  .cta.buy{background:var(--dew);color:#000;box-shadow:6px 6px 0 var(--dew-dark);}
+  .cta.buy:hover{transform:translate(-2px,-2px) rotate(-1deg);box-shadow:9px 9px 0 var(--dew-dark);}
+  .cta.scroll{background:#000;color:var(--hot);border:3px solid var(--hot);box-shadow:6px 6px 0 var(--hot);}
+  .cta.scroll:hover{transform:translate(-2px,-2px) rotate(1deg);background:var(--hot);color:#000;}
+
+  .scroll-hint{margin-top:50px;font-family:'VT323';font-size:24px;color:var(--yellow);animation:bob 1.2s ease-in-out infinite;}
+  @keyframes bob{50%{transform:translateY(10px);}}
+
+  /* ---------- BOUNTIES ---------- */
+  .bounties{padding:70px 20px 120px;position:relative;z-index:1;}
+  .sec-head{text-align:center;margin-bottom:14px;}
+  .sec-head h2{font-family:'Bungee';font-size:clamp(34px,8vw,82px);line-height:.9;}
+  .sec-sub{font-family:'VT323';font-size:22px;color:var(--cyan);text-align:center;margin-bottom:46px;}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:26px;max-width:1100px;margin:0 auto;}
+  .card{
+    background:var(--ink2);border:3px solid #fff;position:relative;overflow:hidden;
+    transition:.2s;box-shadow:8px 8px 0 #000;
+  }
+  .card:nth-child(1){border-color:var(--dorito);box-shadow:8px 8px 0 var(--dorito);}
+  .card:nth-child(2){border-color:var(--dew);box-shadow:8px 8px 0 var(--dew-dark);}
+  .card:nth-child(3){border-color:var(--cyan);box-shadow:8px 8px 0 #007a85;}
+  .card:hover{transform:translate(-3px,-6px) rotate(-1deg);}
+  .card:nth-child(2):hover{transform:translate(-3px,-6px) rotate(1deg);}
+
+  .card-art{
+    height:150px;display:flex;align-items:center;justify-content:center;font-size:74px;position:relative;
+    background:
+      repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 14px,transparent 14px 28px);
+  }
+  .card:nth-child(1) .card-art{background-color:rgba(255,94,0,.12);}
+  .card:nth-child(2) .card-art{background-color:rgba(127,255,0,.10);}
+  .card:nth-child(3) .card-art{background-color:rgba(0,240,255,.10);}
+  .card-art .emoji{animation:float-art 3s ease-in-out infinite;filter:drop-shadow(0 0 12px currentColor);}
+  @keyframes float-art{50%{transform:translateY(-10px) rotate(6deg) scale(1.08);}}
+
+  .card-num{
+    position:absolute;top:8px;left:10px;font-family:'Bungee';font-size:40px;color:rgba(255,255,255,.18);
+  }
+  .card-body{padding:20px;}
+  .card-game{font-family:'VT323';font-size:18px;letter-spacing:2px;margin-bottom:4px;}
+  .card:nth-child(1) .card-game{color:var(--dorito);}
+  .card:nth-child(2) .card-game{color:var(--dew);}
+  .card:nth-child(3) .card-game{color:var(--cyan);}
+  .card-title{font-family:'Bungee';font-size:26px;line-height:.95;margin-bottom:10px;}
+  .card-desc{font-family:'Russo One';font-size:13px;color:#bbb;line-height:1.5;margin-bottom:16px;}
+  .card-foot{display:flex;justify-content:space-between;align-items:center;}
+  .reward{font-family:'VT323';font-size:20px;color:var(--yellow);text-shadow:0 0 8px var(--yellow);}
+  .status{
+    font-family:'Bungee';font-size:11px;padding:6px 12px;text-transform:uppercase;
+    background:#000;border:2px solid #555;color:#888;letter-spacing:1px;
+  }
+  .status.soon{border-color:var(--hot);color:var(--hot);box-shadow:0 0 10px var(--hot);animation:pulse 1.4s infinite;}
+  @keyframes pulse{50%{opacity:.55;}}
+
+  .add-bounty{
+    max-width:1100px;margin:40px auto 0;text-align:center;
+    font-family:'VT323';font-size:22px;color:#888;border-top:2px dashed #333;padding-top:30px;
+  }
+
+  /* ---------- footer ---------- */
+  footer{
+    text-align:center;padding:40px 20px 60px;font-family:'VT323';font-size:18px;color:#666;position:relative;z-index:1;
+  }
+  footer .big{font-family:'Bangers';font-size:34px;color:var(--dorito);letter-spacing:2px;transform:rotate(-2deg);display:inline-block;margin-bottom:10px;}
+
+  /* ---------- hit markers ---------- */
+  .hitmarker{
+    position:fixed;width:34px;height:34px;pointer-events:none;z-index:9999;transform:translate(-50%,-50%) rotate(45deg);
+    animation:hit .4s ease-out forwards;
+  }
+  .hitmarker span{position:absolute;background:#fff;box-shadow:0 0 4px #000;}
+  .hitmarker .v{width:3px;height:11px;left:15px;}
+  .hitmarker .v.t{top:0;} .hitmarker .v.b{bottom:0;}
+  .hitmarker .h{height:3px;width:11px;top:15px;}
+  .hitmarker .h.l{left:0;} .hitmarker .h.r{right:0;}
+  @keyframes hit{0%{opacity:1;transform:translate(-50%,-50%) rotate(45deg) scale(1.4);}100%{opacity:0;transform:translate(-50%,-50%) rotate(45deg) scale(.6);}}
+
+  .shake-now{animation:bigshake .3s;}
+  @keyframes bigshake{0%,100%{transform:translate(0,0)}25%{transform:translate(-4px,3px)}50%{transform:translate(4px,-3px)}75%{transform:translate(-3px,-2px)}}
+
+  /* combo counter */
+  #combo{
+    position:fixed;bottom:18px;right:18px;z-index:60;font-family:'Bungee';font-size:16px;color:var(--yellow);
+    text-shadow:2px 2px 0 #000;opacity:0;transition:opacity .3s;
+  }
+  #combo.on{opacity:1;}
+  #combo b{color:var(--dorito);font-size:24px;}
+
+  @media(max-width:560px){
+    .topbar{padding:10px 14px;}
+    .brand{font-size:18px;}
+    .cta-row{flex-direction:column;}
+    .cta{width:100%;}
+  }
+</style>
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="bg-hue"></div>
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="brand">$M<span class="x">L</span>G</div>
+    <div class="topbtns">
+      <button class="iconbtn" id="soundBtn">🔇 SOUND</button>
+      <a class="iconbtn" href="#bounties">BOUNTIES</a>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="illuminati"></div>
+    <div class="badge">⚡ MOM GET THE CAMERA ⚡</div>
+
+    <h1 class="title glitch">
+      <span class="l1">$MLG</span>
+      <span class="l2 rainbow">COIN</span>
+    </h1>
+
+    <div class="subtitle">QUICKSCOPE THE MARKET 🎯</div>
+
+    <!-- CA INPUT BOX -->
+    <div class="ca-wrap">
+      <!-- locked / pre-launch state (shown when no CA is set in code) -->
+      <div class="ca-locked-state" id="caLockedState">
+        <div class="ca-locked">🔒 CA DROPS AT LAUNCH<small>PASTE-PROOF YOUR WALLET • COMING SOON</small></div>
+      </div>
+      <!-- display state (shown automatically once CONTRACT is set in code) -->
+      <div class="ca-display" id="caDisplay">
+        <div class="ca-label">&gt; CONTRACT ADDRESS:</div>
+        <div class="ca-value" id="caValue"></div>
+        <div class="ca-actions">
+          <button class="copy-btn" id="copyBtn">📋 COPY CA</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-row">
+      <a class="cta buy" href="#" id="buyBtn" target="_blank" rel="noopener">💊 BUY ON PUMP.FUN</a>
+      <a class="cta scroll" href="#bounties">📜 SEE BOUNTIES</a>
+    </div>
+
+    <div class="scroll-hint">▼ SCROLL FOR BOUNTIES ▼</div>
+  </section>
+
+  <!-- BOUNTIES -->
+  <section class="bounties" id="bounties">
+    <div class="sec-head">
+      <h2><span class="glitch">BOUNTY</span> <span class="rainbow">BOARD</span></h2>
+    </div>
+    <div class="sec-sub">⚡ DROP A CLIP. GET REKT. GET PAID. ⚡</div>
+
+    <div class="cards">
+      <!-- 1 -->
+      <div class="card">
+        <div class="card-art"><span class="emoji" style="color:var(--dorito)">🎯</span><span class="card-num">01</span></div>
+        <div class="card-body">
+          <div class="card-game">// CALL OF DUTY</div>
+          <div class="card-title">360 NO<br>SCOPE</div>
+          <div class="card-desc">Spin the full 360 and snipe a kill no-scope. Clip it, drop the airhorn, claim the bag. Trickshot lobby legends only.</div>
+          <div class="card-foot">
+            <div class="reward">💰 BOUNTY</div>
+            <div class="status soon">COMING SOON</div>
+          </div>
+        </div>
+      </div>
+      <!-- 2 -->
+      <div class="card">
+        <div class="card-art"><span class="emoji" style="color:var(--dew)">💧</span><span class="card-num">02</span></div>
+        <div class="card-body">
+          <div class="card-game">// MINECRAFT</div>
+          <div class="card-title">WATER<br>MLG</div>
+          <div class="card-desc">Free-fall from the build limit and clutch the water bucket the frame before impact. No damage = legendary status.</div>
+          <div class="card-foot">
+            <div class="reward">💰 BOUNTY</div>
+            <div class="status soon">COMING SOON</div>
+          </div>
+        </div>
+      </div>
+      <!-- 3 -->
+      <div class="card">
+        <div class="card-art"><span class="emoji" style="color:var(--cyan)">🔫</span><span class="card-num">03</span></div>
+        <div class="card-body">
+          <div class="card-game">// COUNTER-STRIKE 2</div>
+          <div class="card-title">NO<br>SCOPE</div>
+          <div class="card-desc">AWP. No scope. Cross-map. One bullet, one frag, full Dorito. Show us the highlight reel.</div>
+          <div class="card-foot">
+            <div class="reward">💰 BOUNTY</div>
+            <div class="status soon">COMING SOON</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="add-bounty">+ MORE BOUNTIES DROPPING SOON... STAY MLG +</div>
+  </section>
+
+  <footer>
+    <span class="big">$MLG COIN</span><br>
+    NOT FINANCIAL ADVICE • 100% MLG • WOMBO COMBO<br>
+    <span style="opacity:.6">made for the trickshot lobby</span>
+  </footer>
+
+  <div id="combo">COMBO <b>x0</b></div>
+
+<script>
+  /* ====== CONTRACT ADDRESS ======
+     >>> BEIM LAUNCH HIER DEINE CA EINTRAGEN <<<
+     z.B.  const CONTRACT = "7xKw...pump";
+     Leer lassen = es wird "CA DROPS AT LAUNCH" angezeigt. */
+  const CONTRACT = "";
+
+  const caLockedState = document.getElementById('caLockedState');
+  const caDisplay = document.getElementById('caDisplay');
+  const caValue = document.getElementById('caValue');
+  const copyBtn = document.getElementById('copyBtn');
+
+  if(CONTRACT.trim()){
+    caValue.textContent = CONTRACT.trim();
+    caDisplay.classList.add('on');
+    caLockedState.style.display = 'none';
+  }
+
+  copyBtn.addEventListener('click', ()=>{
+    navigator.clipboard?.writeText(CONTRACT.trim()).catch(()=>{});
+    copyBtn.classList.add('copied');
+    copyBtn.textContent = '✅ COPIED!';
+    setTimeout(()=>{ copyBtn.classList.remove('copied'); copyBtn.textContent='📋 COPY CA'; }, 1400);
+  });
+
+  /* ====== FLYING JUNK FOOD ====== */
+  const junk = ['🔺','🥤','😎','💊','🍕','💎','🔫','💧'];
+  function spawnFloater(){
+    const f = document.createElement('div');
+    f.className = 'floater';
+    f.textContent = junk[Math.floor(Math.random()*junk.length)];
+    const startX = Math.random()*window.innerWidth;
+    const size = 26 + Math.random()*46;
+    f.style.left = startX+'px';
+    f.style.top = '-60px';
+    f.style.fontSize = size+'px';
+    document.body.appendChild(f);
+    const dur = 5000 + Math.random()*5000;
+    const drift = (Math.random()-.5)*300;
+    const rot = (Math.random()-.5)*720;
+    f.animate([
+      {transform:`translate(0,0) rotate(0deg)`},
+      {transform:`translate(${drift}px, ${window.innerHeight+140}px) rotate(${rot}deg)`}
+    ], {duration:dur, easing:'linear'});
+    setTimeout(()=>f.remove(), dur);
+  }
+  setInterval(spawnFloater, 700);
+  for(let i=0;i<6;i++) setTimeout(spawnFloater, i*250);
+
+  /* ====== HIT MARKERS + COMBO + SHAKE ====== */
+  let combo = 0, comboTimer;
+  const comboEl = document.getElementById('combo');
+  function hitMarker(x,y){
+    const hm = document.createElement('div');
+    hm.className = 'hitmarker';
+    hm.style.left = x+'px'; hm.style.top = y+'px';
+    hm.innerHTML = '<span class="v t"></span><span class="v b"></span><span class="h l"></span><span class="h r"></span>';
+    document.body.appendChild(hm);
+    setTimeout(()=>hm.remove(), 400);
+
+    combo++;
+    comboEl.classList.add('on');
+    comboEl.querySelector('b').textContent = 'x'+combo;
+    clearTimeout(comboTimer);
+    comboTimer = setTimeout(()=>{ comboEl.classList.remove('on'); combo=0; }, 1600);
+
+    document.body.classList.add('shake-now');
+    setTimeout(()=>document.body.classList.remove('shake-now'), 300);
+
+    blip();
+  }
+  document.addEventListener('click', e=>{
+    hitMarker(e.clientX, e.clientY);
+  });
+
+  /* ====== AIRHORN / HIT SOUND (WebAudio, off by default) ====== */
+  let soundOn = false, actx = null;
+  const soundBtn = document.getElementById('soundBtn');
+  soundBtn.addEventListener('click', ()=>{
+    soundOn = !soundOn;
+    soundBtn.textContent = soundOn ? '🔊 SOUND' : '🔇 SOUND';
+    soundBtn.style.borderColor = soundOn ? 'var(--dorito)' : 'var(--dew)';
+    soundBtn.style.color = soundOn ? 'var(--dorito)' : 'var(--dew)';
+    soundBtn.style.boxShadow = '0 0 10px ' + (soundOn ? 'var(--dorito)' : 'var(--dew)');
+    if(soundOn){ ensureCtx(); airhorn(); }
+  });
+  function ensureCtx(){ if(!actx) actx = new (window.AudioContext||window.webkitAudioContext)(); }
+  function blip(){
+    if(!soundOn) return; ensureCtx();
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.type='square'; o.frequency.value=880;
+    o.connect(g); g.connect(actx.destination);
+    g.gain.setValueAtTime(.08, actx.currentTime);
+    g.gain.exponentialRampToValueAtTime(.0001, actx.currentTime+.08);
+    o.start(); o.stop(actx.currentTime+.08);
+  }
+  function airhorn(){
+    if(!soundOn) return; ensureCtx();
+    const t = actx.currentTime;
+    [0,.18,.36].forEach(off=>{
+      const o=actx.createOscillator(), g=actx.createGain();
+      o.type='sawtooth'; o.frequency.setValueAtTime(180,t+off);
+      o.frequency.linearRampToValueAtTime(240,t+off+.14);
+      o.connect(g); g.connect(actx.destination);
+      g.gain.setValueAtTime(.0001,t+off);
+      g.gain.linearRampToValueAtTime(.12,t+off+.02);
+      g.gain.setValueAtTime(.12,t+off+.12);
+      g.gain.exponentialRampToValueAtTime(.0001,t+off+.16);
+      o.start(t+off); o.stop(t+off+.18);
+    });
+  }
+
+  /* ====== BUY BUTTON (set your pump.fun link here) ====== */
+  const buyBtn = document.getElementById('buyBtn');
+  buyBtn.addEventListener('click', e=>{
+    const link = buyBtn.dataset.link;
+    if(!link){
+      e.preventDefault();
+      // fall back to pump.fun search by CA if set
+      if(CONTRACT){ window.open('https://pump.fun/coin/'+CONTRACT, '_blank'); }
+      else { alert('Pump.fun-Link noch nicht gesetzt. CA eintragen oder buyBtn.dataset.link befüllen.'); }
+    }
+  });
+</script>
+</body>
+</html>
